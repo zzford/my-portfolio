@@ -456,9 +456,9 @@ export default function Portfolio() {
           
           <Reveal delay={150}>
             <h1 className="text-5xl sm:text-7xl md:text-[5.75rem] font-semibold tracking-tight leading-[1.03] text-[#dce5be]">
-              Engineering thoughtful software with{' '}
+              Integrated Degree of Engineering, Arts & Sciences{' '}
               <span className="font-editorial italic font-normal text-[#adb886] text-6xl sm:text-8xl md:text-[6.75rem]">
-                human curiosity.
+                Capstone Portfolio.
               </span>
             </h1>
           </Reveal>
@@ -466,20 +466,20 @@ export default function Portfolio() {
           <Reveal delay={250}>
             <div className="mt-12 md:mt-16 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-8 border-t border-[#adb886]/20">
               <p className="text-base md:text-lg text-[#adb886]/85 max-w-xl leading-relaxed">
-                I’m a senior studying Computer Science, interested in systems programming, audio tech, and the philosophical questions behind how we build.
+                My name is Zoe Ford, and I'm a senior at Lehigh University studying Computer Science, interested in cybersecurity, artificial intelligence, and the philosophical/ethical questions behind how and what we build.
               </p>
               <div className="flex flex-wrap gap-4">
                 <a 
                   href="#work" 
                   className="inline-flex items-center gap-3 bg-[#adb886] text-[#4b3240] px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-[#dce5be] transition-colors clickable"
                 >
-                  Selected Work <ArrowRight className="w-4 h-4" />
+                  Selected Projects <ArrowRight className="w-4 h-4" />
                 </a>
                 <a 
                   href="#about" 
                   className="inline-flex items-center gap-3 border border-[#adb886]/40 text-[#dce5be] px-6 py-3.5 rounded-full text-sm font-medium hover:border-[#adb886] transition-colors clickable"
                 >
-                  Interactive About Me
+                  About & Interests
                 </a>
               </div>
             </div>
@@ -493,10 +493,10 @@ export default function Portfolio() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
             <div>
               <span className="font-code text-xs uppercase tracking-widest text-[#adb886]/70">01 / Selected Index</span>
-              <h2 className="font-editorial text-5xl md:text-6xl text-[#dce5be] mt-2">Featured Projects</h2>
+              <h2 className="font-editorial text-5xl md:text-6xl text-[#dce5be] mt-2">Selected Projects</h2>
             </div>
             <p className="text-sm text-[#adb886]/75 max-w-sm">
-              Click any project card to inspect the architecture, technical tradeoffs, and implementation details.
+              Click any project card to learn more.
             </p>
           </div>
         </Reveal>
@@ -550,10 +550,10 @@ export default function Portfolio() {
             <div className="max-w-2xl mb-14">
               <span className="font-code text-xs uppercase tracking-widest text-[#adb886]/70">02 / Interactive Portrait</span>
               <h2 className="font-editorial text-5xl md:text-6xl text-[#dce5be] mt-2 mb-4">
-                The things I carry.
+                What makes up me.
               </h2>
               <p className="text-base md:text-lg text-[#adb886]/85 leading-relaxed">
-                Computer science is only one piece of the picture. Click on any of the items I’m holding in the portrait to open a tactile scrapbook of memories, playlists, and notes about that interest.
+                Computer science is only one piece of the picture. Click on any of the items I’m holding to find out more about that interest.
               </p>
             </div>
           </Reveal>
@@ -622,7 +622,7 @@ export default function Portfolio() {
                   A little more context
                 </h3>
                 <p className="text-[#adb886]/85 leading-relaxed mt-3">
-                  I’m currently finishing my B.S. in Computer Science (Class of 2027). Whether I’m debugging a race condition, singing soprano harmonies, or reading philosophy of mind, I’m drawn to patterns that connect technical rigor with human expression.
+                  I’m currently finishing my B.S. in Computer Science (Class of 2027). Whether I’m debugging a web application, singing soprano cantatas, or reading philosophy of mind, I’m drawn to patterns that connect technical rigor with human expression.
                 </p>
 
                 <div className="pt-6 border-t border-[#adb886]/20 space-y-3">
@@ -663,7 +663,7 @@ export default function Portfolio() {
           <div>
             <span className="font-code text-xs uppercase tracking-widest text-[#adb886]/70">03 / Get in Touch</span>
             <h2 className="font-editorial text-5xl md:text-7xl text-[#dce5be] mt-2">
-              Let’s start a conversation.
+              Let’s have a chat!
             </h2>
           </div>
 
