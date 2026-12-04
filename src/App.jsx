@@ -67,7 +67,6 @@ const INTEREST_ITEMS = [
     label: 'Bass Guitar',
     tag: '01 / Low End & Groove',
     icon: Music,
-    // Coordinates (%) on the portrait container—easy to tweak once you drop in your real photo!
     x: 28,
     y: 58,
     headline: 'Holding down the pocket in jazz combos & indie bands.',
@@ -335,7 +334,7 @@ export default function Portfolio() {
   const [isHoveringClickable, setIsHoveringClickable] = useState(false);
   const cursorRef = useRef(null);
 
-  // Load clean, modern editorial fonts + Caveat handwriting font for scrapbook notes
+  // Load Google Fonts referenced in src/index.css
   useEffect(() => {
     const link = document.createElement('link');
     link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
@@ -398,50 +397,24 @@ export default function Portfolio() {
   }, [activeProject, selectedInterest]);
 
   return (
-    <div 
-      className="bg-[#4b3240] text-[#adb886] min-h-screen selection:bg-[#adb886] selection:text-[#4b3240] overflow-x-hidden"
-      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-    >
-      <style>{`
-        .font-editorial { font-family: 'Instrument Serif', serif; }
-        .font-sans-clean { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .font-code { font-family: 'JetBrains Mono', monospace; }
-        .font-handwriting { font-family: 'Caveat', cursive; }
-        
-        @keyframes pulseRing {
-          0% { transform: scale(0.95); opacity: 0.7; }
-          70% { transform: scale(1.6); opacity: 0; }
-          100% { transform: scale(1.6); opacity: 0; }
-        }
-        .hotspot-pulse {
-          animation: pulseRing 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-        }
-        @keyframes popArtifact {
-          from { opacity: 0; scale: 0.92; }
-          to { opacity: 1; scale: 1; }
-        }
-        .animate-artifact {
-          animation: popArtifact 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-        }
-      `}</style>
-
+    <div className="bg-sand text-espresso min-h-screen selection:bg-chestnut selection:text-sand overflow-x-hidden font-sans">
       {/* Subtle Glass Cursor */}
       <div 
         ref={cursorRef}
-        className={`fixed top-0 left-0 w-9 h-9 rounded-full border border-[#adb886]/60 pointer-events-none z-[100] transition-all duration-300 ease-out hidden md:block ${
-          isHoveringClickable ? 'scale-150 bg-[#adb886]/15 border-[#adb886]' : 'scale-100'
+        className={`fixed top-0 left-0 w-9 h-9 rounded-full border border-coyote/50 pointer-events-none z-[100] transition-all duration-300 ease-out hidden md:block ${
+          isHoveringClickable ? 'scale-150 bg-chestnut/15 border-chestnut' : 'scale-100'
         }`}
       />
 
       {/* Minimalist Sticky Header */}
-      <nav className="fixed top-0 left-0 w-full px-6 md:px-14 py-6 flex justify-between items-center z-40 bg-[#4b3240]/85 backdrop-blur-md border-b border-[#adb886]/15">
-        <a href="#" className="font-code text-xs md:text-sm tracking-widest uppercase text-[#adb886] hover:opacity-75 transition-opacity">
+      <nav className="fixed top-0 left-0 w-full px-6 md:px-14 py-6 flex justify-between items-center z-40 bg-sand/85 backdrop-blur-md border-b border-coyote/20">
+        <a href="#" className="font-code text-xs md:text-sm tracking-widest uppercase text-coyote font-medium hover:text-espresso transition-colors">
           Zoe Ford — ’27
         </a>
-        <div className="flex gap-8 text-xs md:text-sm font-medium tracking-wide">
-          <a href="#work" className="hover:text-[#dce5be] transition-colors">Projects</a>
-          <a href="#about" className="hover:text-[#dce5be] transition-colors">About & Interests</a>
-          <a href="#contact" className="hover:text-[#dce5be] transition-colors">Contact</a>
+        <div className="flex gap-8 text-xs md:text-sm font-medium tracking-wide text-espresso/80">
+          <a href="#work" className="hover:text-chestnut transition-colors">Projects</a>
+          <a href="#about" className="hover:text-chestnut transition-colors">About & Interests</a>
+          <a href="#contact" className="hover:text-chestnut transition-colors">Contact</a>
         </div>
       </nav>
 
@@ -449,35 +422,35 @@ export default function Portfolio() {
       <header className="min-h-[92vh] flex flex-col justify-between px-6 md:px-14 pt-36 pb-16 max-w-7xl mx-auto">
         <div className="my-auto">
           <Reveal delay={50}>
-            <p className="font-code text-xs md:text-sm uppercase tracking-[0.2em] text-[#adb886]/75 mb-6">
+            <p className="font-code text-xs md:text-sm uppercase tracking-[0.2em] text-coyote mb-6">
               Lehigh University Undergrad • Computer Science • Philosophy/Ethics
             </p>
           </Reveal>
           
           <Reveal delay={150}>
-            <h1 className="text-5xl sm:text-7xl md:text-[5.75rem] font-semibold tracking-tight leading-[1.03] text-[#dce5be]">
+            <h1 className="text-5xl sm:text-7xl md:text-[5.75rem] font-semibold tracking-tight leading-[1.03] text-espresso">
               Integrated Degree of Engineering, Arts & Sciences{' '}
-              <span className="font-editorial italic font-normal text-[#adb886] text-6xl sm:text-8xl md:text-[6.75rem]">
+              <span className="font-editorial italic font-normal text-chestnut text-6xl sm:text-8xl md:text-[6.75rem]">
                 Capstone Portfolio.
               </span>
             </h1>
           </Reveal>
 
           <Reveal delay={250}>
-            <div className="mt-12 md:mt-16 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-8 border-t border-[#adb886]/20">
-              <p className="text-base md:text-lg text-[#adb886]/85 max-w-xl leading-relaxed">
+            <div className="mt-12 md:mt-16 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-8 border-t border-coyote/25">
+              <p className="text-base md:text-lg text-espresso/80 max-w-xl leading-relaxed">
                 My name is Zoe Ford, and I'm a senior at Lehigh University studying Computer Science, interested in cybersecurity, artificial intelligence, and the philosophical/ethical questions behind how and what we build.
               </p>
               <div className="flex flex-wrap gap-4">
                 <a 
                   href="#work" 
-                  className="inline-flex items-center gap-3 bg-[#adb886] text-[#4b3240] px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-[#dce5be] transition-colors clickable"
+                  className="inline-flex items-center gap-3 bg-chestnut text-sand px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-coyote transition-colors clickable shadow-sm"
                 >
                   Selected Projects <ArrowRight className="w-4 h-4" />
                 </a>
                 <a 
                   href="#about" 
-                  className="inline-flex items-center gap-3 border border-[#adb886]/40 text-[#dce5be] px-6 py-3.5 rounded-full text-sm font-medium hover:border-[#adb886] transition-colors clickable"
+                  className="inline-flex items-center gap-3 border border-coyote/40 text-espresso px-6 py-3.5 rounded-full text-sm font-medium hover:border-chestnut hover:bg-bronze/10 transition-colors clickable"
                 >
                   About & Interests
                 </a>
@@ -488,14 +461,14 @@ export default function Portfolio() {
       </header>
 
       {/* Selected Projects Section */}
-      <main id="work" className="py-24 px-6 md:px-14 max-w-7xl mx-auto border-t border-[#adb886]/20">
+      <main id="work" className="py-24 px-6 md:px-14 max-w-7xl mx-auto border-t border-coyote/25">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
             <div>
-              <span className="font-code text-xs uppercase tracking-widest text-[#adb886]/70">01 / Selected Index</span>
-              <h2 className="font-editorial text-5xl md:text-6xl text-[#dce5be] mt-2">Selected Projects</h2>
+              <span className="font-code text-xs uppercase tracking-widest text-coyote">01 / Selected Index</span>
+              <h2 className="font-editorial text-5xl md:text-6xl text-espresso mt-2">Selected Projects</h2>
             </div>
-            <p className="text-sm text-[#adb886]/75 max-w-sm">
+            <p className="text-sm text-espresso/75 max-w-sm">
               Click any project card to learn more.
             </p>
           </div>
@@ -506,35 +479,35 @@ export default function Portfolio() {
             <Reveal key={project.id} delay={index * 100}>
               <article 
                 onClick={() => setActiveProject(project)}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 md:p-8 rounded-3xl bg-[#3f2935]/70 border border-[#adb886]/15 hover:border-[#adb886]/50 hover:bg-[#3a2531] transition-all duration-500 cursor-pointer clickable"
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 md:p-8 rounded-3xl bg-sand-light border border-bronze/30 hover:border-chestnut hover:bg-sand-hover transition-all duration-500 cursor-pointer clickable shadow-sm"
               >
                 {/* Project Image */}
-                <div className="lg:col-span-6 overflow-hidden rounded-2xl aspect-[16/10] bg-[#2e1d27]">
+                <div className="lg:col-span-6 overflow-hidden rounded-2xl aspect-[16/10] bg-silver/30">
                   <img 
                     src={project.image} 
                     alt={project.title}
-                    className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700"
+                    className="w-full h-full object-cover opacity-95 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700"
                   />
                 </div>
 
                 {/* Project Meta & Summary */}
                 <div className="lg:col-span-6 flex flex-col justify-between lg:pl-4">
                   <div>
-                    <div className="flex items-center justify-between font-code text-xs text-[#adb886]/70 mb-4">
+                    <div className="flex items-center justify-between font-code text-xs text-coyote mb-4">
                       <span>{project.id} — {project.category}</span>
                       <span>{project.year}</span>
                     </div>
-                    <h3 className="text-2xl md:text-4xl font-semibold text-[#dce5be] tracking-tight mb-4 group-hover:text-[#adb886] transition-colors">
+                    <h3 className="text-2xl md:text-4xl font-semibold text-espresso tracking-tight mb-4 group-hover:text-chestnut transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-[#adb886]/80 text-base leading-relaxed mb-8">
+                    <p className="text-espresso/80 text-base leading-relaxed mb-8">
                       {project.description}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[#dce5be] group-hover:translate-x-1 transition-transform">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-chestnut group-hover:translate-x-1 transition-transform">
                     <span>Read Case Study</span>
-                    <ArrowRight className="w-4 h-4 text-[#adb886]" />
+                    <ArrowRight className="w-4 h-4 text-coyote" />
                   </div>
                 </div>
               </article>
@@ -544,15 +517,15 @@ export default function Portfolio() {
       </main>
 
       {/* Interactive "About Me" Portrait Section */}
-      <section id="about" className="py-28 px-6 md:px-14 bg-[#3d2733] border-t border-[#adb886]/20">
+      <section id="about" className="py-28 px-6 md:px-14 bg-chestnut text-sand border-t border-coyote/30">
         <div className="max-w-7xl mx-auto">
           <Reveal>
             <div className="max-w-2xl mb-14">
-              <span className="font-code text-xs uppercase tracking-widest text-[#adb886]/70">02 / Interactive Portrait</span>
-              <h2 className="font-editorial text-5xl md:text-6xl text-[#dce5be] mt-2 mb-4">
+              <span className="font-code text-xs uppercase tracking-widest text-sand/75">02 / Interactive Portrait</span>
+              <h2 className="font-editorial text-5xl md:text-6xl text-sand mt-2 mb-4">
                 What makes up me.
               </h2>
-              <p className="text-base md:text-lg text-[#adb886]/85 leading-relaxed">
+              <p className="text-base md:text-lg text-sand/90 leading-relaxed">
                 Computer science is only one piece of the picture. Click on any of the items I’m holding to find out more about that interest.
               </p>
             </div>
@@ -562,16 +535,16 @@ export default function Portfolio() {
             {/* Interactive Portrait Container */}
             <div className="lg:col-span-7">
               <Reveal delay={100}>
-                <div className="relative rounded-3xl overflow-hidden border border-[#adb886]/25 bg-[#2e1d27] aspect-[4/3] shadow-2xl">
+                <div className="relative rounded-3xl overflow-hidden border border-sand/30 bg-espresso aspect-[4/3] shadow-2xl">
                   {/* Replace this placeholder src with your actual photo holding your items! */}
                   <img 
                     src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&q=80&w=1400" 
                     alt="Interactive portrait holding bass guitar, choir binder, philosophy books, and keyboard"
-                    className="w-full h-full object-cover opacity-80"
+                    className="w-full h-full object-cover opacity-85"
                   />
                   
                   {/* Subtle gradient for pin contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2e1d27]/80 via-transparent to-[#2e1d27]/20 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-espresso/20 pointer-events-none" />
 
                   {/* Interactive Hotspot Pins */}
                   {INTEREST_ITEMS.map((item) => {
@@ -586,12 +559,12 @@ export default function Portfolio() {
                       >
                         {/* Pulsing Radar Ring */}
                         <span className="relative flex h-10 w-10 items-center justify-center">
-                          <span className="hotspot-pulse absolute inline-flex h-full w-full rounded-full bg-[#adb886]" />
+                          <span className="hotspot-pulse absolute inline-flex h-full w-full rounded-full bg-sand" />
                           <span 
                             className={`relative inline-flex items-center justify-center rounded-full h-9 w-9 border transition-all duration-300 ${
                               isSelected 
-                                ? 'bg-[#dce5be] text-[#4b3240] border-[#dce5be] scale-110' 
-                                : 'bg-[#4b3240]/90 text-[#dce5be] border-[#adb886] group-hover:bg-[#adb886] group-hover:text-[#4b3240]'
+                                ? 'bg-sand text-chestnut border-sand scale-110' 
+                                : 'bg-coyote/90 text-sand border-sand group-hover:bg-sand group-hover:text-espresso'
                             }`}
                           >
                             <Plus className={`w-4 h-4 transition-transform duration-300 ${isSelected ? 'rotate-45' : ''}`} />
@@ -599,7 +572,7 @@ export default function Portfolio() {
                         </span>
 
                         {/* Floating Pill Label */}
-                        <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#4b3240]/90 backdrop-blur-md text-[#dce5be] border border-[#adb886]/30 shadow-lg group-hover:border-[#adb886] transition-all whitespace-nowrap">
+                        <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full text-xs font-medium bg-espresso/85 backdrop-blur-md text-sand border border-sand/30 shadow-lg group-hover:border-sand transition-all whitespace-nowrap">
                           {item.label}
                         </span>
                       </button>
@@ -607,7 +580,7 @@ export default function Portfolio() {
                   })}
 
                   {/* Helper Caption inside bottom of photo */}
-                  <div className="absolute bottom-4 left-5 right-5 flex justify-between items-center text-xs font-code text-[#adb886]/80 pointer-events-none">
+                  <div className="absolute bottom-4 left-5 right-5 flex justify-between items-center text-xs font-code text-sand/85 pointer-events-none">
                     <span>[ Select a pin to inspect ]</span>
                     <span>4 items</span>
                   </div>
@@ -618,15 +591,15 @@ export default function Portfolio() {
             {/* Quick Directory / Bio Side Column */}
             <div className="lg:col-span-5 space-y-6">
               <Reveal delay={200}>
-                <h3 className="font-editorial text-3xl text-[#dce5be]">
+                <h3 className="font-editorial text-3xl text-sand">
                   A little more context
                 </h3>
-                <p className="text-[#adb886]/85 leading-relaxed mt-3">
+                <p className="text-sand/90 leading-relaxed mt-3">
                   I’m currently finishing my B.S. in Computer Science (Class of 2027). Whether I’m debugging a web application, singing soprano cantatas, or reading philosophy of mind, I’m drawn to patterns that connect technical rigor with human expression.
                 </p>
 
-                <div className="pt-6 border-t border-[#adb886]/20 space-y-3">
-                  <p className="font-code text-xs uppercase tracking-widest text-[#adb886]/60 mb-3">
+                <div className="pt-6 border-t border-sand/25 space-y-3">
+                  <p className="font-code text-xs uppercase tracking-widest text-sand/70 mb-3">
                     Or jump directly to an item:
                   </p>
                   {INTEREST_ITEMS.map((item) => {
@@ -635,18 +608,18 @@ export default function Portfolio() {
                       <button
                         key={item.id}
                         onClick={() => handleSelectInterest(item)}
-                        className="w-full flex items-center justify-between p-4 rounded-2xl bg-[#4b3240]/60 border border-[#adb886]/15 hover:border-[#adb886]/50 hover:bg-[#4b3240] transition-all text-left clickable group"
+                        className="w-full flex items-center justify-between p-4 rounded-2xl bg-bronze/40 border border-sand/20 hover:border-sand/60 hover:bg-bronze/65 transition-all text-left clickable group"
                       >
                         <div className="flex items-center gap-3.5">
-                          <div className="p-2 rounded-xl bg-[#adb886]/10 text-[#adb886]">
+                          <div className="p-2 rounded-xl bg-sand/15 text-sand">
                             <IconComponent className="w-4 h-4" />
                           </div>
                           <div>
-                            <div className="text-sm font-semibold text-[#dce5be]">{item.label}</div>
-                            <div className="font-code text-xs text-[#adb886]/70">{item.tag}</div>
+                            <div className="text-sm font-semibold text-sand">{item.label}</div>
+                            <div className="font-code text-xs text-sand/75">{item.tag}</div>
                           </div>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-[#adb886]/60 group-hover:text-[#dce5be] group-hover:translate-x-1 transition-all" />
+                        <ArrowRight className="w-4 h-4 text-sand/70 group-hover:text-sand group-hover:translate-x-1 transition-all" />
                       </button>
                     );
                   })}
@@ -658,20 +631,20 @@ export default function Portfolio() {
       </section>
 
       {/* Minimal Footer */}
-      <footer id="contact" className="py-20 px-6 md:px-14 max-w-7xl mx-auto border-t border-[#adb886]/20">
+      <footer id="contact" className="py-20 px-6 md:px-14 max-w-7xl mx-auto border-t border-coyote/25">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
           <div>
-            <span className="font-code text-xs uppercase tracking-widest text-[#adb886]/70">03 / Get in Touch</span>
-            <h2 className="font-editorial text-5xl md:text-7xl text-[#dce5be] mt-2">
+            <span className="font-code text-xs uppercase tracking-widest text-coyote">03 / Get in Touch</span>
+            <h2 className="font-editorial text-5xl md:text-7xl text-espresso mt-2">
               Let’s have a chat!
             </h2>
           </div>
 
           <div className="flex items-center gap-3">
-            <a href="mailto:zoezford@gmail.com" aria-label="Email" className="p-3.5 border border-[#adb886]/30 rounded-full hover:bg-[#adb886] hover:text-[#4b3240] transition-colors clickable">
+            <a href="mailto:zoezford@gmail.com" aria-label="Email" className="p-3.5 border border-coyote/40 text-espresso rounded-full hover:bg-chestnut hover:text-sand hover:border-chestnut transition-colors clickable">
               <Mail className="w-5 h-5" />
             </a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" className="p-3.5 border border-[#adb886]/30 rounded-full hover:bg-[#adb886] hover:text-[#4b3240] transition-colors clickable">
+            <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" className="p-3.5 border border-coyote/40 text-espresso rounded-full hover:bg-chestnut hover:text-sand hover:border-chestnut transition-colors clickable">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
                 <path d="M9 18c-4.51 2-5-2-7-2" />
@@ -680,7 +653,7 @@ export default function Portfolio() {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-[#adb886]/15 flex flex-col sm:flex-row justify-between text-xs font-code text-[#adb886]/60 gap-4">
+        <div className="mt-16 pt-8 border-t border-coyote/20 flex flex-col sm:flex-row justify-between text-xs font-code text-coyote gap-4">
           <span>© 2026 Zoe Ford</span>
           <span>Built from scratch with React & Tailwind CSS</span>
         </div>
@@ -691,15 +664,15 @@ export default function Portfolio() {
         <div className="fixed inset-0 z-50 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
           
           {/* 1. LEFT SIDEBAR: Overview & Story */}
-          <aside className="w-full lg:w-[440px] xl:w-[480px] shrink-0 bg-[#3a2531] border-b lg:border-b-0 lg:border-r border-[#adb886]/25 shadow-2xl flex flex-col justify-between p-8 md:p-10 lg:h-full lg:overflow-y-auto z-30">
+          <aside className="w-full lg:w-[440px] xl:w-[480px] shrink-0 bg-sand text-espresso border-b lg:border-b-0 lg:border-r border-coyote/30 shadow-2xl flex flex-col justify-between p-8 md:p-10 lg:h-full lg:overflow-y-auto z-30">
             <div>
-              <div className="flex items-center justify-between pb-6 border-b border-[#adb886]/15">
-                <span className="font-code text-xs uppercase tracking-widest text-[#adb886]">
+              <div className="flex items-center justify-between pb-6 border-b border-coyote/20">
+                <span className="font-code text-xs uppercase tracking-widest text-coyote">
                   {selectedInterest.tag}
                 </span>
                 <button 
                   onClick={() => handleSelectInterest(null)}
-                  className="p-2 rounded-full border border-[#adb886]/30 text-[#dce5be] hover:bg-[#adb886] hover:text-[#4b3240] transition-colors clickable"
+                  className="p-2 rounded-full border border-coyote/40 text-espresso hover:bg-chestnut hover:text-sand hover:border-chestnut transition-colors clickable"
                   aria-label="Close side panel"
                 >
                   <X className="w-4 h-4" />
@@ -707,28 +680,28 @@ export default function Portfolio() {
               </div>
 
               <div className="mt-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#adb886]/15 text-[#adb886] text-xs font-medium mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bronze/20 text-chestnut text-xs font-semibold mb-4">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{selectedInterest.label}</span>
                 </div>
 
-                <h3 className="font-editorial text-4xl text-[#dce5be] leading-tight mb-6">
+                <h3 className="font-editorial text-4xl text-espresso leading-tight mb-6">
                   {selectedInterest.headline}
                 </h3>
 
-                <p className="text-[#adb886]/90 text-base leading-relaxed mb-8">
+                <p className="text-espresso/85 text-base leading-relaxed mb-8">
                   {selectedInterest.story}
                 </p>
 
-                <div className="pt-6 border-t border-[#adb886]/15">
-                  <h4 className="font-code text-xs uppercase tracking-widest text-[#adb886]/60 mb-4">
+                <div className="pt-6 border-t border-coyote/20">
+                  <h4 className="font-code text-xs uppercase tracking-widest text-coyote mb-4">
                     Related Highlights
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedInterest.highlights.map((tag) => (
                       <span 
                         key={tag} 
-                        className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#4b3240] text-[#dce5be] border border-[#adb886]/20"
+                        className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-bronze/15 text-espresso border border-bronze/35"
                       >
                         {tag}
                       </span>
@@ -739,15 +712,15 @@ export default function Portfolio() {
             </div>
 
             {/* Next / Previous Item Switcher inside Side Drawer */}
-            <div className="pt-8 mt-8 border-t border-[#adb886]/15 flex justify-between items-center">
-              <span className="font-code text-xs text-[#adb886]/60">Explore other items</span>
+            <div className="pt-8 mt-8 border-t border-coyote/20 flex justify-between items-center">
+              <span className="font-code text-xs text-coyote">Explore other items</span>
               <div className="flex gap-2">
                 {INTEREST_ITEMS.map((item) => (
                   <button
                     key={item.id}
                     onClick={() => handleSelectInterest(item)}
                     className={`h-2.5 rounded-full transition-all clickable ${
-                      selectedInterest.id === item.id ? 'bg-[#dce5be] w-6' : 'w-2.5 bg-[#adb886]/30 hover:bg-[#adb886]/60'
+                      selectedInterest.id === item.id ? 'bg-chestnut w-6' : 'w-2.5 bg-silver hover:bg-coyote'
                     }`}
                     aria-label={`Switch to ${item.label}`}
                   />
@@ -759,17 +732,17 @@ export default function Portfolio() {
           {/* 2. RIGHT BLURRED BACKDROP: Freeform Tactile Scrapbook Collage */}
           <div 
             onClick={() => handleSelectInterest(null)}
-            className="relative flex-1 bg-[#1b1016]/85 backdrop-blur-xl p-6 sm:p-10 flex flex-col justify-between min-h-[680px] lg:h-full overflow-hidden"
+            className="relative flex-1 bg-espresso/75 backdrop-blur-xl p-6 sm:p-10 flex flex-col justify-between min-h-[680px] lg:h-full overflow-hidden"
           >
             {/* Top Subtle Instruction */}
             <div 
               onClick={(e) => e.stopPropagation()}
-              className="flex items-center justify-between text-xs font-code text-[#adb886]/70 z-20"
+              className="flex items-center justify-between text-xs font-code text-sand/80 z-20"
             >
               <span>[ Scrapbook Archive — Click any overlapping piece to bring forward ]</span>
               <button 
                 onClick={() => handleSelectInterest(null)}
-                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#adb886]/25 text-[#dce5be] hover:bg-[#adb886] hover:text-[#3a2531] transition-colors clickable"
+                className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-sand/30 text-sand hover:bg-chestnut hover:border-chestnut transition-colors clickable"
               >
                 ESC / Close
               </button>
@@ -795,7 +768,7 @@ export default function Portfolio() {
                       animationDelay: `${idx * 75}ms`
                     }}
                     className={`animate-artifact md:absolute md:left-[var(--x)] md:top-[var(--y)] md:w-[var(--w)] mx-auto w-full max-w-[280px] cursor-pointer transition-all duration-300 ease-out clickable select-none ${
-                      isActive ? 'scale-[1.06] drop-shadow-[0_28px_40px_rgba(0,0,0,0.75)]' : 'hover:scale-[1.02] drop-shadow-[0_14px_24px_rgba(0,0,0,0.55)]'
+                      isActive ? 'scale-[1.06] drop-shadow-[0_28px_40px_rgba(0,0,0,0.65)]' : 'hover:scale-[1.02] drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]'
                     }`}
                   >
                     <div 
@@ -804,57 +777,51 @@ export default function Portfolio() {
                     >
                       {/* ARTIFACT TYPE 1: Taped Polaroid Photo */}
                       {item.type === 'polaroid' && (
-                        <div className={`bg-[#f4efe6] p-3 pb-4 rounded-[3px] text-[#2b1d24] border transition-colors ${isActive ? 'ring-2 ring-[#adb886]' : 'border-black/10'}`}>
-                          {/* Translucent Masking Tape at Top */}
-                          <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-[#e6dec8]/80 backdrop-blur-[1px] rotate-[-2deg] shadow-sm border-x border-black/5" />
+                        <div className={`bg-paper p-3 pb-4 rounded-[3px] text-espresso border transition-colors ${isActive ? 'ring-2 ring-bronze' : 'border-black/10'}`}>
+                          <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-sand/90 backdrop-blur-[1px] rotate-[-2deg] shadow-sm border-x border-black/5" />
                           
-                          <div className="aspect-[4/3] w-full overflow-hidden bg-[#1e141a] mb-2.5">
+                          <div className="aspect-[4/3] w-full overflow-hidden bg-espresso mb-2.5">
                             <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                           </div>
                           <div className="flex items-baseline justify-between px-0.5">
-                            <span className="font-handwriting text-xl font-semibold leading-none text-[#2b1d24]">
+                            <span className="font-handwriting text-xl font-semibold leading-none text-espresso">
                               {item.title}
                             </span>
-                            <span className="font-code text-[10px] text-[#2b1d24]/60">{item.year}</span>
+                            <span className="font-code text-[10px] text-coyote">{item.year}</span>
                           </div>
                         </div>
                       )}
 
                       {/* ARTIFACT TYPE 2: Retro Cassette Tape (Spotify Link) */}
                       {item.type === 'cassette' && (
-                        <div className={`bg-[#231f20] p-3 rounded-lg border-2 text-[#f4efe6] shadow-inner ${isActive ? 'border-[#adb886]' : 'border-[#3d3638]'}`}>
-                          {/* Cassette Label Sticker */}
-                          <div className="bg-[#f2ead3] text-[#2b1d24] rounded-[4px] p-2.5 relative overflow-hidden">
-                            {/* Top Colored Stripe */}
-                            <div className="h-2 -mx-2.5 -mt-2.5 mb-2 bg-[#adb886]" />
-                            <div className="flex justify-between items-center text-[9px] font-code uppercase tracking-wider text-[#2b1d24]/70 mb-0.5">
+                        <div className={`bg-espresso p-3 rounded-lg border-2 text-paper shadow-inner ${isActive ? 'border-bronze' : 'border-coyote/50'}`}>
+                          <div className="bg-sand text-espresso rounded-[4px] p-2.5 relative overflow-hidden">
+                            <div className="h-2 -mx-2.5 -mt-2.5 mb-2 bg-chestnut" />
+                            <div className="flex justify-between items-center text-[9px] font-code uppercase tracking-wider text-coyote mb-0.5">
                               <span>SIDE A • 90 MIN</span>
                               <span>SPOTIFY MIX</span>
                             </div>
-                            <div className="font-code text-xs font-bold tracking-tight truncate text-[#2b1d24]">
+                            <div className="font-code text-xs font-bold tracking-tight truncate text-espresso">
                               {item.title}
                             </div>
-                            <div className="font-handwriting text-base leading-tight text-[#4b3240] truncate">
+                            <div className="font-handwriting text-base leading-tight text-chestnut truncate">
                               {item.subtitle}
                             </div>
 
-                            {/* Tape Reels Window */}
-                            <div className="mt-2 bg-[#2b2627] rounded-full py-1.5 px-4 flex items-center justify-between border border-black/30">
-                              <Disc className={`w-5 h-5 text-[#f2ead3]/80 ${isActive ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />
-                              <div className="h-2.5 w-12 bg-[#141112] rounded-sm border border-white/10" />
-                              <Disc className={`w-5 h-5 text-[#f2ead3]/80 ${isActive ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />
+                            <div className="mt-2 bg-espresso rounded-full py-1.5 px-4 flex items-center justify-between border border-black/30">
+                              <Disc className={`w-5 h-5 text-sand ${isActive ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />
+                              <div className="h-2.5 w-12 bg-[#16100C] rounded-sm border border-white/10" />
+                              <Disc className={`w-5 h-5 text-sand ${isActive ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />
                             </div>
                           </div>
-                          {/* Bottom Trapezoid */}
-                          <div className="mt-2 mx-auto w-3/4 h-2.5 bg-[#171415] rounded-t-sm border-t border-white/10" />
+                          <div className="mt-2 mx-auto w-3/4 h-2.5 bg-[#16100C] rounded-t-sm border-t border-white/10" />
                         </div>
                       )}
 
                       {/* ARTIFACT TYPE 3: Vertical Photobooth Strip */}
                       {item.type === 'photostrip' && (
-                        <div className={`bg-[#8b322c] p-2.5 rounded-[2px] shadow-md border ${isActive ? 'ring-2 ring-[#adb886]' : 'border-black/20'}`}>
-                          {/* Small circular sticker dot */}
-                          <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#adb886] shadow-sm border border-black/10" />
+                        <div className={`bg-chestnut p-2.5 rounded-[2px] shadow-md border ${isActive ? 'ring-2 ring-sand' : 'border-black/20'}`}>
+                          <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-bronze shadow-sm border border-black/10" />
                           <div className="space-y-2">
                             {item.images.map((src, i) => (
                               <div key={i} className="aspect-[4/3] w-full overflow-hidden bg-black">
@@ -862,7 +829,7 @@ export default function Portfolio() {
                               </div>
                             ))}
                           </div>
-                          <div className="mt-2 text-center font-code text-[9px] tracking-widest text-[#f4efe6]/80 uppercase">
+                          <div className="mt-2 text-center font-code text-[9px] tracking-widest text-sand uppercase">
                             {item.year}
                           </div>
                         </div>
@@ -871,18 +838,17 @@ export default function Portfolio() {
                       {/* ARTIFACT TYPE 4: Torn / Lined Paper Scrap */}
                       {item.type === 'scrap' && (
                         <div 
-                          className={`bg-[#f5f0e1] p-4 pt-5 rounded-[2px] text-[#2b1d24] relative border ${isActive ? 'ring-2 ring-[#adb886]' : 'border-black/10'}`}
+                          className={`bg-paper p-4 pt-5 rounded-[2px] text-espresso relative border ${isActive ? 'ring-2 ring-bronze' : 'border-black/10'}`}
                           style={{
-                            backgroundImage: 'repeating-linear-gradient(transparent, transparent 23px, rgba(75, 50, 64, 0.14) 24px)'
+                            backgroundImage: 'repeating-linear-gradient(transparent, transparent 23px, rgba(130, 102, 50, 0.18) 24px)'
                           }}
                         >
-                          {/* Colored Washi Tape */}
-                          <div className="absolute -top-2.5 left-6 w-12 h-5 bg-[#adb886]/85 rotate-[3deg] shadow-sm" />
+                          <div className="absolute -top-2.5 left-6 w-12 h-5 bg-bronze/85 rotate-[3deg] shadow-sm" />
                           
-                          <div className="font-code text-[10px] uppercase tracking-wider text-[#4b3240]/70 mb-1.5">
+                          <div className="font-code text-[10px] uppercase tracking-wider text-coyote mb-1.5">
                             {item.title}
                           </div>
-                          <p className="font-handwriting text-2xl leading-[24px] text-[#2b1d24] whitespace-pre-line">
+                          <p className="font-handwriting text-2xl leading-[24px] text-espresso whitespace-pre-line">
                             {item.handwriting}
                           </p>
                         </div>
@@ -899,14 +865,14 @@ export default function Portfolio() {
               className="max-w-2xl mx-auto w-full z-40"
             >
               {activeCollageItem && (
-                <div className="p-5 rounded-2xl bg-[#3a2531]/95 border border-[#adb886]/35 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl">
+                <div className="p-5 rounded-2xl bg-sand text-espresso border border-coyote/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl">
                   <div>
-                    <div className="flex items-center gap-2 font-code text-xs text-[#adb886] mb-1">
-                      <span className="font-semibold text-[#dce5be]">{activeCollageItem.title}</span>
+                    <div className="flex items-center gap-2 font-code text-xs text-coyote mb-1">
+                      <span className="font-semibold text-chestnut">{activeCollageItem.title}</span>
                       <span>•</span>
                       <span>{activeCollageItem.year}</span>
                     </div>
-                    <p className="text-sm text-[#dce5be]/90 leading-relaxed">
+                    <p className="text-sm text-espresso/85 leading-relaxed">
                       {activeCollageItem.caption}
                     </p>
                   </div>
@@ -916,7 +882,7 @@ export default function Portfolio() {
                       href={activeCollageItem.link} 
                       target="_blank" 
                       rel="noreferrer"
-                      className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#adb886] text-[#3a2531] text-xs font-semibold hover:bg-[#dce5be] transition-colors clickable"
+                      className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-chestnut text-sand text-xs font-semibold hover:bg-coyote transition-colors clickable"
                     >
                       Listen on Spotify <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -930,37 +896,37 @@ export default function Portfolio() {
 
       {/* --- FULL-SCREEN CASE STUDY OVERLAY --- */}
       <div 
-        className={`fixed inset-0 z-50 bg-[#3a2531] text-[#adb886] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col overflow-y-auto ${
+        className={`fixed inset-0 z-50 bg-sand text-espresso transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col overflow-y-auto ${
           activeProject ? 'translate-y-0' : 'translate-y-full'
         }`}
       >
         {activeProject && (
           <div className="min-h-screen flex flex-col relative pb-24">
-            <div className="sticky top-0 px-6 md:px-14 py-6 flex justify-between items-center z-30 bg-[#3a2531]/90 backdrop-blur-md border-b border-[#adb886]/15 w-full">
+            <div className="sticky top-0 px-6 md:px-14 py-6 flex justify-between items-center z-30 bg-sand/90 backdrop-blur-md border-b border-coyote/25 w-full">
               <button 
                 onClick={() => setActiveProject(null)}
-                className="flex items-center gap-2.5 text-sm font-medium text-[#dce5be] hover:-translate-x-1 transition-transform clickable"
+                className="flex items-center gap-2.5 text-sm font-medium text-espresso hover:text-chestnut hover:-translate-x-1 transition-all clickable"
               >
-                <ArrowLeft className="w-4 h-4 text-[#adb886]" /> Back to Portfolio
+                <ArrowLeft className="w-4 h-4 text-coyote" /> Back to Portfolio
               </button>
               <button 
                 onClick={() => setActiveProject(null)}
-                className="p-2 border border-[#adb886]/30 rounded-full text-[#dce5be] hover:bg-[#adb886] hover:text-[#3a2531] transition-colors clickable"
+                className="p-2 border border-coyote/40 rounded-full text-espresso hover:bg-chestnut hover:text-sand hover:border-chestnut transition-colors clickable"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="max-w-5xl mx-auto w-full px-6 md:px-14 pt-12">
-              <div className="font-code text-xs uppercase tracking-widest text-[#adb886]/75 mb-3">
+              <div className="font-code text-xs uppercase tracking-widest text-coyote mb-3">
                 {activeProject.id} // {activeProject.category} • {activeProject.year}
               </div>
               
-              <h1 className="font-editorial text-5xl md:text-7xl text-[#dce5be] leading-tight mb-10">
+              <h1 className="font-editorial text-5xl md:text-7xl text-espresso leading-tight mb-10">
                 {activeProject.title}
               </h1>
 
-              <div className="w-full aspect-[16/9] rounded-3xl overflow-hidden border border-[#adb886]/20 mb-14 bg-[#2e1d27]">
+              <div className="w-full aspect-[16/9] rounded-3xl overflow-hidden border border-bronze/30 mb-14 bg-silver/30 shadow-md">
                 <img 
                   src={activeProject.image} 
                   alt={activeProject.title}
@@ -970,26 +936,26 @@ export default function Portfolio() {
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
                 <div className="md:col-span-4 space-y-6">
-                  <div className="border-t border-[#adb886]/20 pt-4">
-                    <h3 className="font-code text-xs uppercase tracking-widest text-[#adb886]/60 mb-1">Context</h3>
-                    <p className="text-sm font-medium text-[#dce5be]">Undergraduate CS Project</p>
+                  <div className="border-t border-coyote/25 pt-4">
+                    <h3 className="font-code text-xs uppercase tracking-widest text-coyote mb-1">Context</h3>
+                    <p className="text-sm font-medium text-espresso">Undergraduate CS Project</p>
                   </div>
-                  <div className="border-t border-[#adb886]/20 pt-4">
-                    <h3 className="font-code text-xs uppercase tracking-widest text-[#adb886]/60 mb-1">Technologies</h3>
-                    <p className="text-sm font-medium text-[#dce5be]">{activeProject.category}</p>
+                  <div className="border-t border-coyote/25 pt-4">
+                    <h3 className="font-code text-xs uppercase tracking-widest text-coyote mb-1">Technologies</h3>
+                    <p className="text-sm font-medium text-espresso">{activeProject.category}</p>
                   </div>
                   <div className="pt-4">
-                    <button className="flex items-center justify-center gap-2.5 bg-[#adb886] text-[#3a2531] px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-[#dce5be] transition-colors clickable w-full">
+                    <button className="flex items-center justify-center gap-2.5 bg-chestnut text-sand px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-coyote transition-colors clickable w-full shadow-sm">
                       View Source / Live Demo <ExternalLink className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
                 
                 <div className="md:col-span-8 space-y-6">
-                  <h2 className="text-2xl md:text-3xl font-medium text-[#dce5be] leading-snug">
+                  <h2 className="text-2xl md:text-3xl font-medium text-espresso leading-snug">
                     {activeProject.description}
                   </h2>
-                  <p className="text-[#adb886]/85 text-base md:text-lg leading-relaxed">
+                  <p className="text-espresso/85 text-base md:text-lg leading-relaxed">
                     {activeProject.details}
                   </p>
                 </div>

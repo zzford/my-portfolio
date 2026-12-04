@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+/* Centralized Color Palette & Font Design Tokens */
+@theme {
+--color-sand: #DFD3B5;
+--color-sand-light: #E8DEC3;
+--color-sand-hover: #EFE6CE;
+--color-paper: #FAF6EC;
+
+--color-espresso: #2A1E17;
+--color-coyote: #826632;
+--color-bronze: #A67765;
+--color-chestnut: #956460;
+--color-silver: #A09E9F;
+
+/* Custom Font Families */
+--font-editorial: 'Instrument Serif', serif;
+--font-sans: 'Plus Jakarta Sans', sans-serif;
+--font-code: 'JetBrains Mono', monospace;
+--font-handwriting: 'Caveat', cursive;
+}
+
+/* Custom Animations */
+@keyframes pulseRing {
+0% { transform: scale(0.95); opacity: 0.7; }
+70% { transform: scale(1.6); opacity: 0; }
+100% { transform: scale(1.6); opacity: 0; }
+}
+
+.hotspot-pulse {
+animation: pulseRing 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes popArtifact {
+from { opacity: 0; scale: 0.92; }
+to { opacity: 1; scale: 1; }
+}
+
+.animate-artifact {
+animation: popArtifact 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
