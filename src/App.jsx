@@ -6,6 +6,23 @@ import streamlineImg from './assets/projects/streamline.png';
 import menuImg from './assets/projects/getjoy.png';
 import chatImg from './assets/projects/chat-platform.png';
 
+import jazzBarImg from './assets/interests/at-jazz-bar.jpeg';
+import bassPhotoImg from './assets/interests/bass-photo.jpg';
+import bassPlayImg from './assets/interests/bass-playing.png';
+import bassPortraitImg from './assets/interests/bass-portrait.png';
+import dolceImg from './assets/interests/choir-dolce-cute.jpeg';
+import bledImg from './assets/interests/choir-tour-lake-bled.JPG';
+import churchImg from './assets/interests/choir-tour-slovenia-church.jpeg';
+import vespersImg from './assets/interests/choir-vespers-sophomore.jpeg';
+import croatiaImg from './assets/interests/croatia-venue.jpeg';
+import marketImg from './assets/interests/gallway-market.jpeg';
+import streetImg from './assets/interests/gallway-street.JPG';
+import sweaterImg from './assets/interests/gallway-sweater.jpeg';
+import cliffsImg from './assets/interests/gallwy-cliffs.png';
+import fountainImg from './assets/interests/spain-fountain.png';
+import sunsetImg from './assets/interests/spain-sunset.png';
+import historyImg from './assets/interests/spain-history.png';
+
 // --- DATA ---
 const PROJECTS = [
   {
@@ -86,18 +103,18 @@ const INTEREST_ITEMS = [
     y: 58,
     headline: 'Holding down the pocket in jazz combos & indie bands.',
     story: 'Playing bass taught me how foundational architecture works: nobody notices when it’s running smoothly, but the entire structure collapses if the timing drifts. I’ve spent the last ten years playing everything from Motown lines to odd-meter indie funk.',
-    highlights: ['4-String Fender Precision', 'Campus Jazz Collective', 'Audio Signal Processing'],
+    highlights: ['Electric Bass Guitar', 'Memphis Jazz Collective', 'Acoustic Upright Bass'],
     collage: [
       {
         id: 'bass-1',
         type: 'polaroid',
-        title: 'Battle of the Bands',
-        year: '2023',
-        image: 'https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?auto=format&fit=crop&q=80&w=800',
-        caption: 'My very first live college gig playing in a crowded basement venue. Borrowed a Fender Rumble 100 amp that barely fit in the trunk.',
-        x: 6,
-        y: 8,
-        w: 240,
+        title: 'Late-Night Jazz Club',
+        year: '2026',
+        image: jazzBarImg,
+        caption: 'I often go to underground jazz clubs to see emerging groups. This picture is of me at The Pocket in NYC.',
+        x: 5,
+        y: 6,
+        w: 235,
         rotate: -4,
         z: 10
       },
@@ -109,25 +126,25 @@ const INTEREST_ITEMS = [
         subtitle: 'Jamerson • Palladino • Thundercat',
         caption: 'The tracks I put on whenever I need to lock into a pocket or practice ghost notes and syncopation.',
         link: 'https://open.spotify.com',
-        x: 42,
-        y: 12,
-        w: 255,
+        x: 41,
+        y: 8,
+        w: 250,
         rotate: 3,
         z: 12
       },
       {
         id: 'bass-3',
         type: 'photostrip',
-        title: 'Spring Jazz Quintet',
+        title: 'Bass Portraits',
         year: '2025',
         images: [
-          'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=80&w=500',
-          'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&q=80&w=500',
-          'https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&q=80&w=500'
+          bassPhotoImg,
+          bassPlayImg,
+          bassPortraitImg
         ],
-        caption: 'Soundcheck and backstage moments from our 12-minute arrangement of Herbie Hancock’s "Chameleon".',
-        x: 68,
-        y: 26,
+        caption: 'Some pictures of me with my first—and favorite—bass, Wesley. (Named, of course, after Star Trek’s Wesley Crusher.)',
+        x: 72,
+        y: 16,
         w: 135,
         rotate: 5,
         z: 14
@@ -135,13 +152,13 @@ const INTEREST_ITEMS = [
       {
         id: 'bass-4',
         type: 'scrap',
-        title: 'Setlist — Late Night Session',
+        title: 'Performance Venues',
         year: '2024',
-        handwriting: '1. Chameleon (Bb)\n2. What’s Going On\n3. Dean Town (85% tempo!)\n4. Redbone',
-        caption: 'Hand-scrawled setlist taped to my pedalboard during our sophomore year charity showcase.',
-        x: 24,
-        y: 50,
-        w: 230,
+        handwriting: '1. Sun Studio\n2. St. Jude Marathon\n3. Crosstown Concourse\n4. Lafayette’s Stage',
+        caption: 'Some of my favorite places I’ve performed over the years, all based in Memphis, TN.',
+        x: 18,
+        y: 48,
+        w: 235,
         rotate: -2,
         z: 11
       }
@@ -163,11 +180,11 @@ const INTEREST_ITEMS = [
         type: 'polaroid',
         title: 'Candlelight Vespers',
         year: '2024',
-        image: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&q=80&w=800',
+        image: vespersImg,
         caption: 'Singing Lauridsen’s "O Magnum Mysterium" in the university chapel—still my favorite acoustic space on campus.',
-        x: 12,
-        y: 12,
-        w: 260,
+        x: 6,
+        y: 5,
+        w: 230,
         rotate: -3,
         z: 11
       },
@@ -177,39 +194,60 @@ const INTEREST_ITEMS = [
         title: 'POLYPHONY & OVERTONES',
         year: 'Spotify',
         subtitle: 'Whitacre • Tallis • Caroline Shaw',
-        caption: 'Some of my favorite pieces throughout the years from French Baroque to Contemporary.',
+        caption: 'Some of my favorite pieces throughout the years, from French Baroque to Contemporary.',
         link: 'https://open.spotify.com',
-        x: 48,
-        y: 22,
-        w: 255,
-        rotate: 4,
+        x: 38,
+        y: 6,
+        w: 245,
+        rotate: 3,
         z: 13
       },
       {
         id: 'choir-3',
-        type: 'scrap',
-        title: 'Program Stub — Summer 26 Tour',
+        type: 'photostrip',
+        title: 'Summer ’26 Tour',
         year: '2026',
-        handwriting: 'Slovenia → Croatia → Austria\n9 chapels, 40 singers,\ninternational exchanges.',
-        caption: 'Kept the printed program from our Slovenian tour tucked inside my black binder.',
-        x: 28,
-        y: 52,
-        w: 235,
-        rotate: 2,
-        z: 12
+        images: [
+          churchImg,
+          croatiaImg,
+          bledImg
+        ],
+        caption: 'Slovenia → Croatia → Austria (12 days).',
+        x: 70,
+        y: 8,
+        w: 135,
+        rotate: 4,
+        z: 14
       },
       {
         id: 'choir-4',
-        type: 'scrap',
-        title: 'Program Stub — Summer 24 Tour',
+        type: 'photostrip',
+        title: 'Summer ’24 Tour',
         year: '2024',
-        handwriting: 'Portugal\n',
-        caption: 'Kept the printed program from our Portugal tour tucked inside my black binder.',
-        x: 14,
-        y: 50,
-        w: 235,
-        rotate: 2,
+        images: [
+          'https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=80&w=500',
+          'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&q=80&w=500',
+          'https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&q=80&w=500'
+        ],
+        caption: 'Portugal (10 days).',
+        x: 12,
+        y: 44,
+        w: 135,
+        rotate: -4,
         z: 12
+      },
+      {
+        id: 'choir-5',
+        type: 'polaroid',
+        title: 'Dolce Treble Choir',
+        year: '2026',
+        image: dolceImg,
+        caption: 'Performing and building community with Dolce Treble Choir at Lehigh.',
+        x: 36,
+        y: 46,
+        w: 185,
+        rotate: 2,
+        z: 15
       }
     ]
   },
@@ -227,12 +265,12 @@ const INTEREST_ITEMS = [
       {
         id: 'phil-1',
         type: 'scrap',
-        title: 'Junior Seminar Thesis',
+        title: 'Contemporary Philosophy Essay',
         year: '2025',
-        handwriting: '“Syntax is not sufficient\nfor semantics.”\n— Notes on Searle & LLMs',
-        caption: 'A 20-page exploration of the Chinese Room argument and why formal symbol manipulation isn’t the whole story of understanding.',
-        x: 10,
-        y: 14,
+        handwriting: 'The Poetry of Nonsense:\nHeidegger’s Productive Silence vs.\nWittgenstein’s Logical Limits',
+        caption: 'A short exploration of the similarities and fundamental differences between Heidegger’s and Wittgenstein’s theories on language, meaning, and reality.',
+        x: 8,
+        y: 10,
         w: 255,
         rotate: -3,
         z: 12
@@ -240,13 +278,13 @@ const INTEREST_ITEMS = [
       {
         id: 'phil-2',
         type: 'polaroid',
-        title: 'Wittgenstein Margin Notes',
-        year: '2024',
+        title: 'Lehigh’s Philosophy Building',
+        year: '2026',
         image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=800',
-        caption: 'My heavily marked-up copy of Philosophical Investigations after a semester-long reading group.',
-        x: 46,
-        y: 20,
-        w: 260,
+        caption: 'This small building hosts the big discussions Philosophy Club has on life, death, time, and reality.',
+        x: 47,
+        y: 14,
+        w: 255,
         rotate: 3,
         z: 11
       },
@@ -257,8 +295,8 @@ const INTEREST_ITEMS = [
         year: 'Reading List',
         handwriting: 'The limits of my language\nmean the limits of my world.\n— Tractatus 5.6',
         caption: 'A reminder that the abstractions we choose in code shape what problems we can even imagine solving.',
-        x: 26,
-        y: 54,
+        x: 27,
+        y: 50,
         w: 245,
         rotate: -1,
         z: 13
@@ -272,49 +310,82 @@ const INTEREST_ITEMS = [
     icon: Terminal,
     x: 64,
     y: 68,
-    headline: 'Granada, Spain (2024), Gallway, Ireland (2026).',
-    story: 'As a CS senior, my keyboard is my primary instrument. I love building software where engineering rigor meets thoughtful aesthetics—whether that’s writing memory-safe systems code or crafting fluid web interactions like this site.',
-    highlights: ['Senior CS Undergrad', 'QMK Firmware', 'Human-Centered Computing'],
+    headline: 'Granada, Spain (2024) & Galway, Ireland (2026).',
+    story: 'Studying abroad pushed me to adapt to new environments, languages, and academic perspectives—connecting technical problem-solving with cultural history, architecture, and archaeology.',
+    highlights: ['Galway, Ireland ’26', 'Granada, Spain ’24', 'Anthropology Minor'],
     collage: [
       {
-        id: 'kb-1',
+        id: 'abroad-1',
         type: 'polaroid',
-        title: '65% Gasket Mount Build',
-        year: '2024',
-        image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&q=80&w=800',
-        caption: 'Hand-lubed Boba U4T tactile switches with custom QMK keymap layers configured specifically for Vim and terminal navigation.',
-        x: 12,
-        y: 12,
-        w: 265,
-        rotate: -2,
+        title: 'Ireland Friends!',
+        year: '2026',
+        image: cliffsImg,
+        caption: 'These people have become some of the closest friends I’ve made at Lehigh—all through Lehigh’s Ireland Study Abroad Program.',
+        x: 6,
+        y: 5,
+        w: 225,
+        rotate: -3,
         z: 12
       },
       {
-        id: 'kb-2',
+        id: 'abroad-2',
         type: 'scrap',
-        title: 'Hackathon Winner — 36 Hrs',
-        year: '2025',
-        handwriting: '1st Place Systems Track:\nPeer-to-peer local file\nsharing CLI in Rust.',
-        caption: 'Built in 36 hours on four pots of coffee with two friends from my operating systems class.',
-        x: 48,
-        y: 24,
-        w: 240,
-        rotate: 4,
+        title: 'Irish Archaeology Notes',
+        year: '2026',
+        handwriting: 'University of Galway:\nPassage tombs, material culture\n& early medieval settlements',
+        caption: 'One of the courses I took at the University of Galway, Ireland, was Irish Archaeology. It was fascinating and ultimately led me to minor in Anthropology.',
+        x: 38,
+        y: 6,
+        w: 230,
+        rotate: 2,
+        z: 13
+      },
+      {
+        id: 'abroad-3',
+        type: 'scrap',
+        title: 'Spanish Architecture HW',
+        year: '2024',
+        handwriting: 'Granada Field Notes:\nSpatial rhythm, light\n& civic courtyards (en español)',
+        caption: 'While studying abroad in Granada, Spain, I took a Spanish Art and Architecture course—visiting sites across the city and analyzing them in Spanish.',
+        x: 54,
+        y: 44,
+        w: 230,
+        rotate: -2,
+        z: 14
+      },
+      {
+        id: 'abroad-4',
+        type: 'photostrip',
+        title: 'Ireland Pictures',
+        year: '2026',
+        images: [
+          sweaterImg,
+          marketImg,
+          streetImg
+        ],
+        caption: 'Some favorite pictures from my time in Ireland.',
+        x: 8,
+        y: 46,
+        w: 135,
+        rotate: -4,
         z: 11
       },
       {
-        id: 'kb-3',
-        type: 'cassette',
-        title: 'DEEP FOCUS / COMPILE TIME',
-        year: 'Spotify',
-        subtitle: 'Boards of Canada • Four Tet • Nils Frahm',
-        caption: 'Ambient electronic and modern classical tracks for late-night debugging sessions.',
-        link: 'https://open.spotify.com',
-        x: 25,
-        y: 53,
-        w: 255,
-        rotate: -3,
-        z: 13
+        id: 'abroad-5',
+        type: 'photostrip',
+        title: 'Spain & Morocco',
+        year: '2024',
+        images: [
+          fountainImg,
+          sunsetImg,
+          historyImg
+        ],
+        caption: 'Some favorite pictures from my time in Spain and our 3-day visit to Morocco.',
+        x: 30,
+        y: 48,
+        w: 135,
+        rotate: 4,
+        z: 15
       }
     ]
   }
