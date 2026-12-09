@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ArrowLeft, X, ExternalLink, Mail, Plus, Music, BookOpen, Terminal, Mic2, Sparkles, Disc } from 'lucide-react';
 
+import microbioImg from './assets/projects/microbiology.png';
+import streamlineImg from './assets/projects/streamline.png';
+import menuImg from './assets/projects/getjoy.png';
+import chatImg from './assets/projects/chat-platform.png';
+
 // --- DATA ---
 const PROJECTS = [
   {
@@ -8,54 +13,64 @@ const PROJECTS = [
     title: 'IDEAS Capstone: Ethical Analysis of AI Usage',
     category: 'Research / Ethical Frameworks',
     year: '2026',
-    description: 'A browser-based visualizer and simulation of the Raft consensus algorithm, compiled from Rust to WebAssembly for near-native performance.',
+    description: 'A research paper looking at AI through different ethical frameworks.',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1600&h=900',
-    details: 'Built for my senior distributed systems seminar. Users can inject network partitions, kill leader nodes in real time, and inspect log replication states across clusters without server-side compute.'
+    details: 'Written for my senior IDEAS seminar. A fun look into my journey through the program, taking elements from both my concentrations. Looks at the techical, under-the-hood details of AI with ethical frameworks from famous philosophers of thought.'
   },
   {
     id: '02',
     title: 'Picture-Based Ordering Menu',
     category: 'AAC Device / Community-Partner / Square API',
-    year: '2025',
-    description: 'Real-time polyphonic pitch detection and intonation analyzer designed for collegiate vocal ensembles and bassists.',
-    image: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&q=80&w=1600&h=900',
-    details: 'Combines Fast Fourier Transforms (FFT) with autocorrelation in an AudioWorklet thread to achieve sub-15ms latency directly in the browser.'
+    year: '2026',
+    description: 'A semester-long, team project with a community partner to build a picture-based ordering menu for non-speaking customers.',
+    image: menuImg,
+    link: 'https://github.com/zzford/CSE310-Picture-Based-Menu',
+    linkLabel: 'View GitHub Repo',
+    details: 'For an Assisstive Technologies course Senior year, my team partnered with GetJoy, a local ice-cream and coffee shop in Bethlehem, PA. The shop is geared towards employing (and serving!) people with different abilities. As such, GetJoy reached out to us with the task of creating a picture-based ordering menu for non-speaking customers, so everyone feels welcome in their store.'
   },
   {
     id: '03',
     title: 'Basic Chat Platform',
     category: 'Team-Based Development / Full-Stack Application',
     year: '2025',
-    description: 'An interactive web environment for constructing and verifying natural deduction proofs in propositional and first-order logic.',
-    image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1600&h=900',
-    details: 'Bridging my love for philosophy and computer science. Includes instant countermodel generation when a student attempts an invalid inference step.'
+    description: 'Over a semester, my team built from the ground-up the framework for a working social media chat platform.',
+    image: chatImg,
+    link: 'https://drive.google.com/file/d/1tfOxR8hb3gAVHp6BQU2I15akdcWQnZI/view?usp=drive_link',
+    linkLabel: 'View Project Folder',
+    details: 'From backend developer to mobile developer -- to even project manager -- this project taught me life skills I continue to use every day.'
   },
   {
     id: '04',
     title: 'Gender-Centric Analysis of Lehigh’s Architecture',
     category: 'Social Impact / Spatial Design / Archival Research',
-    year: '2025',
-    description: 'Real-time polyphonic pitch detection and intonation analyzer designed for collegiate vocal ensembles and bassists.',
+    year: '2026',
+    description: 'Looks at how physical architecture and interior design of selected Lehigh University buildings have social, gendered impact.',
     image: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&q=80&w=1600&h=900',
-    details: 'Combines Fast Fourier Transforms (FFT) with autocorrelation in an AudioWorklet thread to achieve sub-15ms latency directly in the browser.'
+    link: null,
+    linkLabel: 'View Source / Live Demo',
+    details: 'My main project at the Gender, Leadership, and Empowerment Center on campus. I delved into the Lehigh Special Collections archive, interviewed alumni, and gathered data from students, faculty, and staff to bring together this work.'
   },
   {
     id: '05',
     title: 'Microbiology Lab Technical Research Intern',
     category: 'Machine Learning / Study Abroad / Database Navigation',
-    year: '2025',
-    description: 'An interactive web environment for constructing and verifying natural deduction proofs in propositional and first-order logic.',
-    image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1600&h=900',
-    details: 'Bridging my love for philosophy and computer science. Includes instant countermodel generation when a student attempts an invalid inference step.'
+    year: '2026',
+    description: 'Interned at the University of Gallway Microbiology Lab, aiding a research project looking at antibiotic gene resistance.',
+    image: microbioImg,
+    link: 'https://github.com/rcs227/cse190_ncbi_research',
+    linkLabel: 'View GitHub Repo',
+    details: 'While a good chunk of the microbiology terms went over my head during my time at the Lab, I got valuable experience with databases and machine learning. After sifting through multiple biology databases like nih to gather necessary data, I built a ML model that trained on said data to analyse what the lab had gathered.'
   },
   {
     id: '06',
     title: 'Mock Medical Device Interface',
     category: 'Cloud Computing / Team Project',
     year: '2025',
-    description: 'An interactive web environment for constructing and verifying natural deduction proofs in propositional and first-order logic.',
-    image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1600&h=900',
-    details: 'Bridging my love for philosophy and computer science. Includes instant countermodel generation when a student attempts an invalid inference step.'
+    description: 'Hosted through AWS, my first forray into cloud computing was a mock medical device interface that used AI to triage through mock patient edge data.',
+    image: streamlineImg,
+    link: 'https://github.com/zzford/CSE398-StreamLine',
+    linkLabel: 'View GitHub Repo',
+    details: 'This project used ----- from AWS to send triage information to an intereface for doctors.'
   }
 ];
 
@@ -70,7 +85,7 @@ const INTEREST_ITEMS = [
     x: 28,
     y: 58,
     headline: 'Holding down the pocket in jazz combos & indie bands.',
-    story: 'Playing bass taught me how foundational architecture works: nobody notices when it’s running smoothly, but the entire structure collapses if the timing drifts. I’ve spent the last four years playing everything from Motown lines to odd-meter math rock on campus.',
+    story: 'Playing bass taught me how foundational architecture works: nobody notices when it’s running smoothly, but the entire structure collapses if the timing drifts. I’ve spent the last ten years playing everything from Motown lines to odd-meter indie funk.',
     highlights: ['4-String Fender Precision', 'Campus Jazz Collective', 'Audio Signal Processing'],
     collage: [
       {
@@ -140,8 +155,8 @@ const INTEREST_ITEMS = [
     x: 68,
     y: 42,
     headline: 'Four years of collegiate chamber choir & sight-singing.',
-    story: 'There is nothing quite like locking into a pure acoustic overtone with forty other singers. Choir is my counterbalance to screen time—it requires radical listening, breath control, and blending individual ego into a collective sound.',
-    highlights: ['Soprano Section', 'Renaissance Polyphony', 'Annual Tour'],
+    story: 'There is nothing quite like locking into a pure acoustic overtone with fifty other singers. Choir is my counterbalance to screen time—it requires precise listening, breath control, and technical blending to achieve a collective sound.',
+    highlights: ['Soprano Section', 'Choral Arts Historian', 'Annual Tour'],
     collage: [
       {
         id: 'choir-1',
@@ -162,7 +177,7 @@ const INTEREST_ITEMS = [
         title: 'POLYPHONY & OVERTONES',
         year: 'Spotify',
         subtitle: 'Whitacre • Tallis • Caroline Shaw',
-        caption: 'Pieces with lush cluster chords and tight vocal harmonies that inspired my audio pitch-tracking project.',
+        caption: 'Some of my favorite pieces throughout the years from French Baroque to Contemporary.',
         link: 'https://open.spotify.com',
         x: 48,
         y: 22,
@@ -173,12 +188,25 @@ const INTEREST_ITEMS = [
       {
         id: 'choir-3',
         type: 'scrap',
-        title: 'Program Stub — Spring Tour',
-        year: '2025',
-        handwriting: 'Boston → Montreal\n3 chapels, 40 singers,\nzero microphones.',
-        caption: 'Kept the printed program from our Northeast spring tour tucked inside my black binder.',
+        title: 'Program Stub — Summer 26 Tour',
+        year: '2026',
+        handwriting: 'Slovenia → Croatia → Austria\n9 chapels, 40 singers,\ninternational exchanges.',
+        caption: 'Kept the printed program from our Slovenian tour tucked inside my black binder.',
         x: 28,
         y: 52,
+        w: 235,
+        rotate: 2,
+        z: 12
+      },
+      {
+        id: 'choir-4',
+        type: 'scrap',
+        title: 'Program Stub — Summer 24 Tour',
+        year: '2024',
+        handwriting: 'Portugal\n',
+        caption: 'Kept the printed program from our Portugal tour tucked inside my black binder.',
+        x: 14,
+        y: 50,
         w: 235,
         rotate: 2,
         z: 12
@@ -238,13 +266,13 @@ const INTEREST_ITEMS = [
     ]
   },
   {
-    id: 'keyboard',
-    label: 'Custom Mechanical Keyboard',
-    tag: '04 / Systems & Craft',
+    id: 'study-abroad',
+    label: 'Study Abroad',
+    tag: '04 / International Exchanges',
     icon: Terminal,
     x: 64,
     y: 68,
-    headline: 'Tactile switches, custom firmware, and low-level code.',
+    headline: 'Granada, Spain (2024), Gallway, Ireland (2026).',
     story: 'As a CS senior, my keyboard is my primary instrument. I love building software where engineering rigor meets thoughtful aesthetics—whether that’s writing memory-safe systems code or crafting fluid web interactions like this site.',
     highlights: ['Senior CS Undergrad', 'QMK Firmware', 'Human-Centered Computing'],
     collage: [
@@ -538,7 +566,7 @@ export default function Portfolio() {
                 <div className="relative rounded-3xl overflow-hidden border border-sand/30 bg-espresso aspect-[4/3] shadow-2xl">
                   {/* Replace this placeholder src with your actual photo holding your items! */}
                   <img 
-                    src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&q=80&w=1400" 
+                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1600&h=900" 
                     alt="Interactive portrait holding bass guitar, choir binder, philosophy books, and keyboard"
                     className="w-full h-full object-cover opacity-85"
                   />
