@@ -1,16 +1,14 @@
-# React + Vite
+# IDEAS CAPSTONE
+For my capstone, I researched ethical usage of AI analysis, looking at ChatGPT, Gemini, and Claude under various ethical frameworks from philosophy. This culminated in a written critical analysis paper, linked in this portfolio.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Alongside showcasing my philosophical skills, I wanted to present some of my computer science ones as well. As such, I decided to build my porfolio that hosts the critical analysis from the ground up. 
 
-Currently, two official plugins are available:
+It uses React, Vite, and Tailwind CSS, using lucide-react for icons. The portfolio is structured around three main sections: selected projects, about me, and contact. 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# Elevator Pitch
+Hi, I’m Zoe Ford, a senior at Lehigh University in the Integrated Degree of Engineering, Arts & Sciences program—essentially combining Computer Science with Philosophy and Ethics. I’m really interested in the intersection of technical systems and human impact, specifically around AI, cybersecurity, and asking should we build something alongside can we build it. Lately, I’ve built everything from an accessible picture-based ordering menu for a local ice cream shop and a cloud-based medical triage interface, to ML research models on antibiotic resistance in Ireland and ethical analyses of AI. I’m looking to bring that mix of engineering rigor and ethical thinking into a role where I can build thoughtful, responsible tech.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+# Resume
+<a href="Ford_Resume_IDEAS.pdf" target="_blank">
+  View my resume in new tab
+</a>
