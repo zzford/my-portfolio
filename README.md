@@ -12,3 +12,13 @@ Hi, I’m Zoe Ford, a senior at Lehigh University in the Integrated Degree of En
 <a href="Ford_Resume_IDEAS.pdf" target="_blank">
   View my resume in new tab
 </a>
+
+# Overview
+<a href="ford_capstone_overview.mp4" target="_blank">
+  View a video overview of this portfolio in new tab
+</a>
+
+# AI Ethics Critical Analysis Essay
+<a href="src/assets/projects/ai-ethics.pdf" target="_blank">
+  View the AI Ethics Critical Analysis Essay in new tab
+</a>
